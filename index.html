@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>支付宝代付页面生成器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 60px;
+      background: #f4f6f8;
+    }
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+    }
+    input, textarea {
+      width: 95%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px dashed #aaa;
+      word-break: break-all;
+      background: #f9f9f9;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>支付宝代付页面生成器</h1>
+    <p>输入代付链接 + 自定义说明，生成一个可分享的页面</p>
+    
+    <input id="link" placeholder="请输入支付宝代付链接">
+    <textarea id="note" rows="3" placeholder="请输入自定义说明（如：衣服付款 88 元）"></textarea>
+    <button onclick="generate()">生成页面</button>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+
+  <script>
+    function generate() {
+      const link = document.getElementById('link').value.trim();
+      const note = document.getElementById('note').value.trim();
+      if (!link) {
+        alert("请先输入支付宝代付链接！");
+        return;
+      }
+
+      const html = `
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>帮我代付一下 🙏</title>
+  <style>
+    body { text-align:center; font-family:Arial; margin-top:60px; background:#f9f9f9; }
+    .box { background:#fff; padding:30px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); display:inline-block; }
+    a { padding:12px 24px; background:#4CAF50; color:white; text-decoration:none; border-radius:8px; font-size:18px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>帮我代付一下 🙏</h2>
+    <p>${note || "请帮我支付订单"}</p>
+    <a href="${link}">去支付宝付款</a>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      document.getElementById('result').style.display = "block";
+      document.getElementById('result').innerHTML = `
+        ✅ 页面已生成！<br><br>
+        <a href="${url}" target="_blank">👉 点击预览生成的页面</a><br><br>
+        <p>你可以右键 <b>另存为</b> 下载这个页面（.html 文件），然后发给别人。</p>
+      `;
+    }
+  </script>
+</body>
+</html>
